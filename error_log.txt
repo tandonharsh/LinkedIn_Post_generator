@@ -1,0 +1,24 @@
+⚠️ Error while running script:
+
+Traceback (most recent call last):
+  File "E:\Post generator\preprocess.py", line 107, in <module>
+    process_posts("data/raw_posts.json", "data/processed_posts.json")
+  File "E:\Post generator\preprocess.py", line 24, in process_posts
+    posts = fix_surrogates(posts)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Post generator\preprocess.py", line 11, in fix_surrogates
+    return [fix_surrogates(x) for x in obj]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Post generator\preprocess.py", line 11, in <listcomp>
+    return [fix_surrogates(x) for x in obj]
+            ^^^^^^^^^^^^^^^^^
+  File "E:\Post generator\preprocess.py", line 13, in fix_surrogates
+    return {k: fix_surrogates(v) for k, v in obj.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Post generator\preprocess.py", line 13, in <dictcomp>
+    return {k: fix_surrogates(v) for k, v in obj.items()}
+               ^^^^^^^^^^^^^^^^^
+  File "E:\Post generator\preprocess.py", line 9, in fix_surrogates
+    return obj.encode("utf-16", "surrogatepass").decode("utf-16")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-16-le' codec can't decode bytes in position 944-945: illegal UTF-16 surrogate
